@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -93,8 +93,8 @@
             dir="ltr"
             autocomplete="off"
             spellcheck="false"
-            placeholder="مثلا : DRA1234"
-class="w-full text-center text-xl font-extrabold tracking-widest uppercase px-4 py-4 rounded-2xl border-2 border-slate-200 focus:border-[#0f766e] focus:ring-4 focus:ring-teal-600/15 outline-none transition bg-slate-50 focus:bg-white"
+            placeholder="مثلاً: DRQ1234"
+            class="w-full text-center text-xl font-extrabold tracking-widest uppercase px-4 py-4 rounded-2xl border-2 border-slate-200 focus:border-[#0f766e] focus:ring-4 focus:ring-teal-600/15 outline-none transition bg-slate-50 focus:bg-white"
           />
           <p class="text-xs text-slate-400 mt-2 text-center">
             پاک‌سازی خودکار فاصله‌ها، تبدیل اعداد فارسی و یکسان‌سازی حروف فعال است.
@@ -154,19 +154,19 @@ class="w-full text-center text-xl font-extrabold tracking-widest uppercase px-4 
       <!-- منوی ناوبری دسکتاپ -->
       <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" aria-label="منوی اصلی">
         <button data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
-          <span>:house:</span><span>داشبورد</span>
+          <span>🏠</span><span>داشبورد</span>
         </button>
         <button data-nav="guidelines" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
           <span>🩺</span><span>راهنمای بالینی</span>
-</button>
+        </button>
         <button data-nav="drugs" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
-          <span>:pill:</span><span>راهنمای دارویی</span>
+          <span>💊</span><span>راهنمای دارویی</span>
         </button>
         <button data-nav="dose-calc" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
           <span>🧮</span><span>محاسبه‌گر دوز</span>
         </button>
         <button data-nav="bmi-calc" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
-          <span>:straight_ruler:</span><span>محاسبه‌گر BMI کودکان</span>
+          <span>📏</span><span>محاسبه‌گر BMI کودکان</span>
         </button>
       </nav>
 
@@ -215,19 +215,19 @@ class="w-full text-center text-xl font-extrabold tracking-widest uppercase px-4 
     <!-- نوار ناوبری پایین موبایل -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 gap-1 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" aria-label="منوی موبایل">
       <button data-nav="dashboard" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
-        <span class="text-base leading-none mb-1">:house:</span><span>داشبورد</span>
+        <span class="text-base leading-none mb-1">🏠</span><span>داشبورد</span>
       </button>
       <button data-nav="guidelines" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
         <span class="text-base leading-none mb-1">🩺</span><span>بالینی</span>
       </button>
       <button data-nav="drugs" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
-        <span class="text-base leading-none mb-1">:pill:</span><span>داروها</span>
+        <span class="text-base leading-none mb-1">💊</span><span>داروها</span>
       </button>
-<button data-nav="dose-calc" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
+      <button data-nav="dose-calc" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
         <span class="text-base leading-none mb-1">🧮</span><span>دوز دارو</span>
       </button>
       <button data-nav="bmi-calc" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
-        <span class="text-base leading-none mb-1">:straight_ruler:</span><span>BMI</span>
+        <span class="text-base leading-none mb-1">📏</span><span>BMI</span>
       </button>
     </nav>
   </div>
@@ -318,7 +318,138 @@ class="w-full text-center text-xl font-extrabold tracking-widest uppercase px-4 
           faName: 'آزیترومایسین',
           dosePerKg: 10,
           frequency: 1,
-{ id: 'notes', heading: 'نکات بالینی', content: CLINICAL_PENDING },
+          freqLabel: '۱ نوبت در روز',
+          maxDose: 500,
+          details: {
+            drugClass: NOT_IN_ORIGINAL,
+            mechanism: NOT_IN_ORIGINAL,
+            indications: ['اشاره به atypical pathogens در فایل اصلی'],
+            contraindications: NOT_IN_ORIGINAL,
+            sideEffects: NOT_IN_ORIGINAL,
+            clinicalNotes: ['Good for atypical pathogens', 'Not ideal for otitis as first line'],
+            linkedDiseases: NOT_IN_ORIGINAL,
+          },
+        },
+        {
+          id: 'cephalexin',
+          name: 'Cephalexin',
+          faName: 'سفالکسین',
+          dosePerKg: 50,
+          frequency: 3,
+          freqLabel: '۳ نوبت در روز',
+          maxDose: 4000,
+          details: null,
+        },
+        {
+          id: 'cefdinir',
+          name: 'Cefdinir',
+          faName: 'سفدینیر',
+          dosePerKg: 14,
+          frequency: 1,
+          freqLabel: '۱ نوبت در روز',
+          maxDose: 600,
+          details: null,
+        },
+        {
+          id: 'cefixime',
+          name: 'Cefixime',
+          faName: 'سفیکسیم',
+          dosePerKg: 8,
+          frequency: 1,
+          freqLabel: '۱ نوبت در روز',
+          maxDose: 400,
+          details: null,
+        },
+        {
+          id: 'ceftriaxone',
+          name: 'Ceftriaxone',
+          faName: 'سفتریاکسون',
+          dosePerKg: 50,
+          frequency: 1,
+          freqLabel: '۱ نوبت در روز',
+          maxDose: 2000,
+          details: null,
+        },
+        {
+          id: 'clindamycin',
+          name: 'Clindamycin',
+          faName: 'کلیندامایسین',
+          dosePerKg: 30,
+          frequency: 3,
+          freqLabel: '۳ نوبت در روز',
+          maxDose: 2700,
+          details: null,
+        },
+        {
+          id: 'tmp-smx',
+          name: 'TMP-SMX',
+          faName: 'کوتریموکسازول (TMP-SMX)',
+          dosePerKg: 8,
+          frequency: 2,
+          freqLabel: '۲ نوبت در روز',
+          maxDose: 320,
+          details: null,
+        },
+        {
+          id: 'metronidazole',
+          name: 'Metronidazole',
+          faName: 'مترونیدازول',
+          dosePerKg: 30,
+          frequency: 3,
+          freqLabel: '۳ نوبت در روز',
+          maxDose: 4000,
+          details: null,
+        },
+        {
+          id: 'gentamicin',
+          name: 'Gentamicin',
+          faName: 'جنتامایسین',
+          dosePerKg: 7,
+          frequency: 1,
+          freqLabel: '۱ نوبت در روز',
+          maxDose: 400,
+          details: null,
+        },
+        {
+          id: 'ciprofloxacin',
+          name: 'Ciprofloxacin',
+          faName: 'سیپروفلوکساسین',
+          dosePerKg: 20,
+          frequency: 2,
+          freqLabel: '۲ نوبت در روز',
+          maxDose: 1500,
+          details: null,
+        },
+      ];
+
+      /* =========================================================
+         ۳. راهنمای بالینی (۶ دسته و تمام زیرصفحات)
+         ========================================================= */
+      const CLINICAL_GUIDELINES = [
+        {
+          id: 'skin',
+          title: 'پوست',
+          enTitle: 'Dermatology',
+          icon: '🩹',
+          items: [
+            {
+              id: 'impetigo',
+              title: 'Impetigo',
+              useTabs: false,
+              sections: [
+                { id: 'overview', heading: 'تشخیص و ارزیابی بالینی', content: CLINICAL_PENDING },
+                { id: 'treatment', heading: 'درمان', content: CLINICAL_PENDING },
+                { id: 'notes', heading: 'نکات بالینی', content: CLINICAL_PENDING },
+              ],
+            },
+            {
+              id: 'cellulitis',
+              title: 'Cellulitis',
+              useTabs: false,
+              sections: [
+                { id: 'overview', heading: 'تشخیص و ارزیابی بالینی', content: CLINICAL_PENDING },
+                { id: 'treatment', heading: 'درمان', content: CLINICAL_PENDING },
+                { id: 'notes', heading: 'نکات بالینی', content: CLINICAL_PENDING },
               ],
             },
             {
@@ -337,7 +468,7 @@ class="w-full text-center text-xl font-extrabold tracking-widest uppercase px-4 
           id: 'fever',
           title: 'تب بدون کانون',
           enTitle: 'Fever Without Focus',
-          icon: '🌡',
+          icon: '🌡️',
           items: [
             {
               id: 'fever-under-28',
@@ -413,12 +544,12 @@ class="w-full text-center text-xl font-extrabold tracking-widest uppercase px-4 
           id: 'ear',
           title: 'عفونت گوش',
           enTitle: 'Ear Infections',
-          icon: ':ear:',
+          icon: '👂',
           items: [
             {
               id: 'aom',
               title: 'Acute Otitis Media',
-useTabs: true,
+              useTabs: true,
               sections: [
                 { id: 'diagnosis', heading: 'Diagnosis', content: CLINICAL_PENDING },
                 { id: 'treatment', heading: 'Treatment', content: CLINICAL_PENDING },
@@ -497,6 +628,44 @@ useTabs: true,
         },
       ];
 
+      /* داده‌های استخراج‌شده از فایل Storyline */
+      const EXTRA = {"drugs": {"amoxicillin": {"drugClass": "Aminopenicillin", "mechanism": "Inhibits bacterial cell wall synthesis", "indications": ["Otitis media", "Pharyngitis", "Sinusitis", "Pneumonia"], "contraindications": ["Penicillin allergy"], "sideEffects": ["Rash", "Diarrhea"], "clinicalNotes": ["First line for otitis media", "Use high dose for resistant pneumococcus"], "linkedDiseases": ["Acute Otitis Media", "Streptococcal Pharyngitis", "Acute Bacterial Sinusitis", "Community‑Acquired Pneumonia", "Dental Infection"], "refDose": ["Dose: 45 mg/kg/day divided q12h | High dose: 80–90 mg/kg/day divided q12h", "Max: 4000 mg/day"]}, "augmentin": {"drugClass": "Penicillin + beta‑lactamase inhibitor", "indications": ["Otitis media (treatment failure)", "Sinusitis", "Animal bites"], "clinicalNotes": ["Covers beta‑lactamase producers", "More GI side effects than amoxicillin"], "linkedDiseases": ["Acute Otitis Media (treatment failure)", "Acute Bacterial Sinusitis", "Animal Bite Wounds", "Human Bite Wounds", "Skin and Soft Tissue Infection", "Dental Infection"], "refDose": ["Dose: 45 mg/kg/day (amoxicillin component) | High dose: 90 mg/kg/day", "Max: 4000 mg/day (amoxicillin part)"]}, "cephalexin": {"drugClass": "First‑generation cephalosporin", "indications": ["Cellulitis", "Impetigo", "Mild skin infections"], "clinicalNotes": ["Excellent for skin infections", "Not for severe systemic infections"], "linkedDiseases": ["Skin and Soft Tissue Infection", "Urinary Tract Infection (mild)", "Streptococcal Pharyngitis"], "refDose": ["Dose: 25–50 mg/kg/day divided q6–8h", "Max: 4000 mg/day"]}, "azithromycin": {"drugClass": "Macrolide", "indications": ["Atypical pneumonia", "Penicillin allergy", "Pertussis"], "clinicalNotes": ["Good for atypical pathogens", "Not ideal for otitis as first line"], "linkedDiseases": ["Atypical Pneumonia", "Pertussis (Whooping Cough)", "Mycoplasma Pneumonia", "Chlamydial Infection", "Penicillin‑Allergic Pharyngitis"], "refDose": ["Dose: 10 mg/kg day 1 | 5 mg/kg days 2–5", "Max: 500 mg/day"]}, "cefixime": {"drugClass": "Third‑generation cephalosporin", "indications": ["UTI", "Typhoid fever (region dependent)"], "clinicalNotes": ["Good gram‑negative coverage", "Limited gram‑positive coverage"], "linkedDiseases": ["Urinary Tract Infection", "Typhoid Fever", "Otitis Media (alternative)", "Gonorrhea (in some protocols)"], "refDose": ["Dose: 8 mg/kg/day once daily", "Max: 400 mg/day"]}, "cefdinir": {"drugClass": "Third‑generation cephalosporin (oral)", "indications": ["Otitis media", "Sinusitis", "Mild pneumonia"], "clinicalNotes": ["Alternative to amoxicillin", "Can cause red stool with iron"], "linkedDiseases": ["Acute Otitis Media", "Acute Bacterial Sinusitis", "Community‑Acquired Pneumonia", "Pharyngitis / Tonsillitis"], "refDose": ["Dose: 14 mg/kg/day divided q12h", "Max: 600 mg/day"]}, "clindamycin": {"drugClass": "Lincosamide", "indications": ["MRSA skin infections", "Abscess", "Penicillin allergy"], "clinicalNotes": ["Good anaerobic coverage", "Risk of C. difficile"], "linkedDiseases": ["Skin and Soft Tissue Infection", "MRSA Infection", "Osteomyelitis", "Dental Infection"], "refDose": ["Dose: 20–40 mg/kg/day divided q6–8h", "Max: 1800 mg/day"]}, "ceftriaxone": {"drugClass": "Third‑generation cephalosporin (IV/IM)", "indications": ["Severe pneumonia", "Sepsis", "Meningitis", "UTI (complicated)"], "clinicalNotes": ["Avoid in neonates with hyperbilirubinemia", "Once daily dosing convenient"], "linkedDiseases": ["Severe Community‑Acquired Pneumonia", "Bacterial Meningitis", "Complicated Urinary Tract Infection", "Severe Otitis Media (single dose option)"], "refDose": ["Dose: 50–75 mg/kg/day once daily", "Max: 2000 mg/day"]}, "metronidazole": {"drugClass": "Nitroimidazole", "indications": ["Anaerobic infections", "Giardiasis", "C. difficile"], "clinicalNotes": ["Metallic taste", "Avoid alcohol"], "linkedDiseases": ["Anaerobic Infection", "Amoebiasis", "Clostridioides difficile Infection", "Intra‑abdominal Infection"], "refDose": ["Dose: 30 mg/kg/day divided q8h", "Max: 2000 mg/day"]}, "tmp-smx": {"drugClass": "Sulfonamide combination", "indications": ["UTI", "MRSA", "Pneumocystis prophylaxis"], "clinicalNotes": ["Avoid in infants < 2 months", "Check for sulfa allergy"], "linkedDiseases": ["Urinary Tract Infection", "MRSA Skin Infection", "Pneumocystis Pneumonia (PCP)", "Traveler’s Diarrhea", "Shigella Infection"], "refDose": ["Dose: 8–12 mg/kg/day (TMP component) divided q12h", "Max: 160 mg TMP per dose"]}, "ciprofloxacin": {"drugClass": "Fluoroquinolone", "indications": ["Complicated UTI", "Pseudomonas infections"], "clinicalNotes": ["Use when no safer alternative", "Risk of tendon toxicity-"], "linkedDiseases": ["Complicated Urinary Tract Infection", "Pseudomonas Infection", "Typhoid Fever", "Traveler’s Diarrhea", "Bone and Joint Infection (specific cases)"], "refDose": ["Dose: 10–20 mg/kg/dose q12h", "Max: 750 mg/dose"]}, "gentamicin": {"drugClass": "Aminoglycoside", "indications": ["Sepsis", "Serious gram‑negative infections"], "clinicalNotes": ["Monitor renal function", "Monitor drug levels"], "linkedDiseases": ["Neonatal Sepsis", "Serious Gram‑Negative Infection", "Complicated Urinary Tract Infection", "Intra‑abdominal Infection"], "refDose": ["Dose: 7 mg/kg once daily (extended interval)", "Max: درج نشده"]}}, "guide": {"atopic-dermatitis": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Avoid triggers: Scented soaps, wool clothing, hot showers.\n• Use steroid sparingly on face; avoid high-potency steroids.\n• Red flags for eczema herpeticum:\n- Sudden worsening\n- Pain (not typical of eczema)\n- Monomorphic vesicles\n- Fever</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• First-line:\n- Emollients: Twice daily or more\n- Warm (not hot) baths 5–10 minutes\n• Flares:\n- Low to medium potency topical steroids:\n* Hydrocortisone 1% (face, infants)\n* Triamcinolone 0.1% (body, older children)\n- Duration: 5–14 days depending on severity\n• Severe/poor control:\n- Wet-wrap therapy\n- Consider topical calcineurin inhibitors:\n* Tacrolimus\n* Pimecrolimus\n• If secondary bacterial infection:\n- Mupirocin for limited areas\n- Oral Cephalexin if significant</span>", "overview": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Chronic, relapsing inflammatory skin disease.\n• Pruritus is essential feature.\n• Age pattern:\n- Infants: Cheeks, scalp, extensor surfaces\n- Children: Flexural areas (elbows, knees)\n• Common triggers:\n- Dry skin, heat, allergens, irritants\n• Secondary infection:\n- Honey crust (impetigo)\n- Vesicles/erosions (eczema herpeticum – emergency)</span>"}, "cellulitis": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Demarcate area with pen to monitor spread.\n• Reassess at 24–48 hours.\n• Consider abscess (ultrasound) if:\n- Fluctuance\n- Persistent fever\n- History of trauma or insect bite</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Non-purulent &amp; mild:\n- Cephalexin 40–50 mg/kg/day QID for 7–10 days\n• Purulent or MRSA risk:\n- Clindamycin 20–40 mg/kg/day TID\n- OR TMP-SMX (avoid &lt;2 months)\n• Hospitalize if:\n- Toxic appearance\n- Failed outpatient therapy\n- Rapid progression\n- Periorbital/orbital cellulitis → IV antibiotics\n• Severe/IV therapy:\n- Cefazolin\n- Clindamycin\n- Vancomycin (if MRSA/serious)</span>", "overview": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Signs:\n- Erythema, warmth, tenderness\n- Ill-defined borders\n- May have fever\n• Types:\n- Non-purulent → Strep pyogenes likely\n- Purulent → Staph aureus (incl. MRSA)\n• Red flags:\n- Periorbital or orbital involvement\n- Red streaking (lymphangitis)</span>"}, "impetigo": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Culture if:\n- Recurrent\n- Treatment failure\n- Suspicion of MRSA\n• No need for systemic antibiotics in mild localized disease.\n• Check family members for similar lesions.</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Localized (few lesions):\n- Topical Mupirocin 2% – 3 times daily for 5 days\n- OR Retapamulin (if available)\n• Extensive lesions or multiple body areas:\n- Oral Cephalexin 40–50 mg/kg/day divided QID for 7 days\n- If MRSA risk: Clindamycin OR TMP-SMX (avoid in infants &lt;2 months)\n• Hygiene:\n- Daily gentle washing and crust removal\n- No daycare/school for 24h after starting antibiotics</span>", "overview": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Typical age: 2–6 years (but any age possible)\n• Lesions:\n- Honey-colored crusts (classic)\n- Erythematous base\n- Non-bullous (Staph aureus, Strep pyogenes)\n- Bullous (Staph aureus, exfoliative toxin)\n• Contagious: Highly; outbreak in daycare common.\n• Differential:\n- Herpes (grouped vesicles)\n- Eczema herpeticum (dangerous)</span>"}, "fever-under-28": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Rectal temp is the gold standard for infants.</span>", "workup": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Fever definition: Rectal temperature ≥ 38.0°C\n• Clinical: Often subtle; assess for lethargy, poor feeding, irritability.\n• MANDATORY Workup (Full Sepsis Workup):\n- CBC, Diff, Blood Culture\n- Urinalysis &amp; Urine Culture (Catheter/SPA)\n- Lumbar Puncture (CSF: Cell count, Gram stain, Culture, Protein, Glucose)\n- Inflammatory markers: CRP, Procalcitonin (if available)\n- Chest X-ray: Only if respiratory signs present</span>", "management": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Hospitalization: ALWAYS Mandatory\n• Empirical Antibiotics (IV):\n- Ampicillin (50 mg/kg/dose) + Gentamicin (4-5 mg/kg/dose)\n- OR Ampicillin + Cefotaxime (50 mg/kg/dose)\n• Add Acyclovir: If concern for HSV (vesicles, seizure, CSF pleocytosis, maternal history)\n• Supportive: IV fluids, thermal regulation</span>"}, "fever-29-60": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Rectal temp is the gold standard for infants.</span>", "management": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Option A (Low Risk/Well-appearing):\n- May manage as outpatient if follow-up is guaranteed within 24h.\n- Home without antibiotics OR Ceftriaxone (50mg/kg) IM.\n• Option B (High Risk/Positive Markers):\n- Admission for IV antibiotics.\n  - Ceftriaxone (50-100 mg/kg/day).\n  - Add Ampicillin if CSF suggests meningitis or Listeria risk</span>", "workup": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Clinical: Identify\n• Mandatory Workup:\n  - Urinalysis &amp; Urine Culture\n  - Blood Culture\n  - Procalcitonin (&gt;0.5 ng/mL is high risk)\n  - CRP (&gt;20 mg/L is high risk)\n  - ANC (&gt;4000-5200 is high risk)\n• Lumbar Puncture:\n  - Mandatory if markers are high or ill-appearing.\n  - Optional if markers are low and well-appearing</span>"}, "fever-61-90": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Rectal temp is the gold standard for infants.</span>", "management": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Well-appearing &amp; Negative UA:\n- Discharge; home care; f/u if fever persists &gt;48h or condition changes.\n• Positive UA:\n- Oral antibiotics (e.g., Cephalexin) if well-appearing.\n- Admission if vomiting or toxic.\n• Ill-appearing:\n- Full workup and IV antibiotics (Ceftriaxone)</span>", "workup": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Focus: Primarily on Urinary Tract Infection (UTI).\n• Workup:\n- Urinalysis (Mandatory for all febrile infants in this group).\n- Blood Culture &amp; Inflammatory markers: Only if temp &gt; 39.0°C or ill-appearing.\n- LP: Rarely indicated unless toxic appearance.</span>"}, "acute-gastroenteritis": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Most cases are viral; focus on hydration and caregiver education\n• Stool tests: only if severe, bloody stool, persistent fever, travel, or outbreak\n• Probiotics: evidence mixed; may reduce duration modestly\n• Return precautions: lethargy, poor intake, minimal urine output, bloody stools, persistent vomiting</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Hydration\n• Mild–Moderate: Oral Rehydration Solution (ORS) 50–100 mL/kg over 4 hr\n• Ongoing losses: 10 mL/kg per watery stool or per emesis\n• Severe dehydration or shock: IV isotonic fluids (e.g., NS 20 mL/kg bolus), then reassess\nFeeding\n• Early refeeding: continue age-appropriate diet (breastfeeding/formula/solids)\n• Avoid high-sugar drinks\nAntiemetics (if persistent vomiting)\n• Ondansetron 0.15 mg/kg (max 8 mg) PO single dose; consider repeat if needed\nAdjuncts\n• Zinc: 10–20 mg/day for 10–14 days (age-dependent; more data in low-income settings)\n• Avoid routine antibiotics unless dysentery, suspected cholera, or specific bacterial risk\nDischarge &amp; Education\n• Hydration targets, when to return (red flags), hand hygiene</span>", "diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Key: acute onset diarrhea ± vomiting, often viral (e.g., rotavirus, norovirus)\n• Assess hydration status:\n- Mild: thirsty, slightly dry mucosa, normal vitals, tears present\n- Moderate: tachycardia, dry mucosa, sunken eyes, reduced tears, capillary refill 2–3 sec\n- Severe: lethargy, hypotension, very dry mucosa, capillary refill &gt;3 sec, minimal urine\nRed Flags (consider alternative diagnoses)\n• Blood in stool, severe abdominal pain, bilious vomiting\n• High fever, toxic appearance\n• Very young age (&lt;3 months) or immunocompromised\n• Severe dehydration or shock</span>"}, "functional-constipation": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Education: chronic course, avoid stool withholding cycle\n• Red flags warrant further workup (TSH, celiac serology, imaging selectively)\n• Behavioral reinforcement improves outcomes</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Disimpaction (choose one)\n• Polyethylene glycol (PEG 3350): 1–1.5 g/kg/day PO for 3–6 days\n• OR Enemas per age (if PEG not feasible)\nMaintenance\n• PEG 3350: 0.4–0.8 g/kg/day titrate to 1–2 soft stools/day\n• Fluids and fiber adequate for age\n• Toilet sitting: after meals, 5–10 min, foot support\n\nAdjuncts / Notes\n• Stimulant laxatives short-term if needed (e.g., senna, bisacodyl)\n• Reassess regularly; taper slowly after sustained control</span>", "diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Infrequent, hard stools ± painful defecation; fecal withholding\n• Alarm features (suggest organic cause): delayed meconium (&gt;48 hr), failure to thrive, severe abdominal distension, neurologic deficits, anal anomalies, blood (not due to fissure)\nAssessment\n• Bristol stool scale, dietary history, toilet behaviors\n• Abdominal exam ± rectal exam (selectively)</span>"}, "appendicitis": {"notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Early analgesia does not mask diagnosis; give appropriate pain control\n• Ultrasound operator-dependent; combine with clinical judgment\n• Consider differential: mesenteric adenitis, gastroenteritis, ovarian pathology (adolescent females), UTI</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Keep NPO, IV access, analgesia\n• Antibiotics (pre-op or nonoperative management per surgeon protocol):\n- Ceftriaxone 50 mg/kg/day IV + Metronidazole 30 mg/kg/day IV\n- Alternatives per local antibiogram/allergy\n• Surgical consult early\n• Fluid resuscitation if needed; monitor vitals and urine output</span>", "diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Classic: periumbilical pain → RLQ pain, fever, anorexia, N/V\n• Exam: McBurney point tenderness, rebound/guarding (peritoneal signs)\n• Labs: leukocytosis ± left shift; CRP may support\n• Scores: Pediatric Appendicitis Score (PAS) can aid risk stratification\nRed Flags / Imaging\n• Perforation signs: toxicity, peritonitis, high fever\n• Imaging (per pediatric pathways): Ultrasound first-line; CT/MRI if equivocal</span>"}, "aom": {"diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Moderate to severe bulging of the tympanic membrane (TM)\n• OR new onset otorrhea not caused by otitis externa\n• OR mild bulging + recent onset ear pain (&lt;48 hr) or intense TM erythema\n• Decreased TM mobility on pneumatic otoscopy\nSeverity:\n• Non-severe: mild otalgia, fever &lt; 39°C\n• Severe: moderate–severe otalgia OR fever ≥ 39°C</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">1) First-line:\n• Amoxicillin (High dose) 80–90 mg/kg/day divided BID\n\n2) Second-line:\n• Amoxicillin–Clavulanate 90 mg/kg/day (Amox component), divided BID\n• Use if amoxicillin used in past 30 days, conjunctivitis, or treatment failure\n3) Penicillin Allergy (non-anaphylactic):\n• Cefdinir 14 mg/kg/day\n• Ceftriaxone 50 mg/kg IM/IV daily for 1–3 days\nDuration:\n• &lt;2 years: 10 days\n• Age 2–5: 7 days\n• &gt;6 years: 5 days</span>", "clinical-notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• “Watchful waiting” for 48–72 hr is acceptable for:\n   - Age &gt; 6 months\n   - Unilateral AOM\n   - Non-severe symptoms\n• Must ensure follow-up is possible\n• Pain control is essential:\n   - Ibuprofen 10 mg/kg/dose\n   - Acetaminophen 15 mg/kg/dose</span>"}, "otitis-externa": {"diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Ear pain increased by tragus pressure or pinna traction\n• Ear canal edema, erythema\n• Possible otorrhea</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Ciprofloxacin 0.3% + Dexamethasone 0.1%: 4 drops BID for 7 days\n• If TM intact: Neomycin–Polymyxin B–Hydrocortisone 4 drops TID\n• Keep ear dry\nNotes (Observation &amp; Follow-up)</span>", "clinical-notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Avoid swimming during treatment\n• Wick may be needed for severe canal edema\n• Re-evaluate if no improvement in 48–72 hr</span>"}, "pediatric-uti": {"diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Clinical Presentation\nInfants\n• Fever without source  • Irritability  • Poor feeding\n• Vomiting\nOlder children\n• Dysuria • Frequency\n• Urgency  • Suprapubic pain\n• Flank pain\nDiagnostic Criteria\nDiagnosis requires:\nPyuria\n≥5 WBC/HPF or positive leukocyte esterase\nAND\nPositive urine culture\nCatheter sample\n≥50,000 CFU/mL\nClean catch\n≥100,000 CFU/mL\nSuprapubic aspiration\nAny bacterial growth\nUrine Collection\nPreferred methods:\n• Catheterization  • Suprapubic aspiration\nBag specimen not reliable for culture</span>", "empiric": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Outpatient Therapy (Uncomplicated UTI)\nCephalexin\n50–100 mg/kg/day divided q6h\nAmoxicillin‑Clavulanate\n40–50 mg/kg/day divided q8h\nCefixime\n8 mg/kg once daily\nFebrile UTI / Pyelonephritis\nCeftriaxone\n50–75 mg/kg IV/IM daily\nCefotaxime\n150 mg/kg/day divided q6–8h\nDuration\nCystitis\n5–7 days\nPyelonephritis\n7–14 days</span>", "imaging": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Imaging\nRenal bladder ultrasound:\nAfter first febrile UTI in children &lt;2 years\nVCUG indicated if:\n• Abnormal ultrasound\n• Recurrent febrile UTI</span>", "follow-up": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">• Adjust antibiotics based on culture.\n• Routine repeat urine culture usually unnecessary if symptoms resolve</span>", "clinical-notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">در فایل Storyline متنی برای این بخش یافت نشد.</span>"}, "bronchiolitis": {"diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Diagnosis\nCommon Cause\nRespiratory Syncytial Virus (RSV)\nClinical Features\n• Rhinorrhea\n• Cough\n• Wheezing\n• Tachypnea\n• Feeding difficulty\nPrimarily clinical\nInvestigations usually not required</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Management\nSupportive Care\n• Oxygen if saturation &lt;90–92%\n• Adequate hydration\n• Nasal suctioning\nMedications\nRoutine antibiotics are NOT recommended.\nBronchodilators are generally not recommended.</span>", "notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Clinical Notes\nHigh Risk Groups\n• Infants &lt;3 months\n• Premature infants\n• Congenital heart disease\nAdmission Criteria\n• Hypoxia\n• Severe respiratory distress\n• Poor feeding</span>"}, "croup": {"diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Diagnosis\nCommon Cause\nParainfluenza virus\n\nClinical Features\n• Barking cough\n• Inspiratory stridor\n• Hoarseness\n• Fever\nSeverity Assessment\n• Mild\n• Moderate\n• Severe</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Treatment\nMild Croup\nSingle dose\nDexamethasone\n0.6 mg/kg orally\nModerate to Severe Croup\n0.6 mg/kg\nplus\nNebulized Epinephrine</span>", "notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Clinical Notes\nRed Flags\n• Stridor at rest\n• Severe respiratory distress\n• Cyanosis\nObservation\nPatients receiving epinephrine should be monitored for at least 2–3 hours.</span>"}, "pediatric-pneumonia": {"diagnosis": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Diagnosis\nClinical Feature\n• Fever\n• Cough\n• Tachypnea\n• Respiratory distress\n• Crackles on auscultation\nCommon Pathogens\nChildren &lt;5 years\n• Streptococcus pneumoniae\n• Respiratory viruses\nChildren ≥5 years\n• Mycoplasma pneumoniae\nEvaluation\n• Pulse oximetry\n• Chest X‑ray in moderate or severe cases</span>", "treatment": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Treatment\nOutpatient Therapy\nAmoxicillin\n80–90 mg/kg/day\ndivided twice daily\nAlternative (age ≥5 years)\nAzithromycin\nDay 1\n10 mg/kg\nDays 2–5\n5 mg/kg/day\nHospitalized Patients\nAmpicillin\n150–200 mg/kg/day IV\nor\nCeftriaxone\n50–75 mg/kg/day IV</span>", "notes": "<span dir=\"ltr\" class=\"block whitespace-pre-line text-left\">Clinical Notes\nAdmission Criteria\n• Oxygen saturation &lt;92%\n• Severe respiratory distress\n• Inability to maintain hydration\n• Age &lt;3 months\nTreatment Duration\n5–7 days for uncomplicated pneumonia\nClinical Pearl\nMost pediatric pneumonia cases are viral</span>"}}};
+      DRUGS_DATA.forEach((d) => {
+        const x = EXTRA.drugs[d.id];
+        if (x) d.details = Object.assign({ drugClass: NOT_IN_ORIGINAL, mechanism: NOT_IN_ORIGINAL, contraindications: NOT_IN_ORIGINAL, sideEffects: NOT_IN_ORIGINAL, linkedDiseases: NOT_IN_ORIGINAL, indications: NOT_IN_ORIGINAL, clinicalNotes: NOT_IN_ORIGINAL }, x);
+      });
+      CLINICAL_GUIDELINES.forEach((c) => c.items.forEach((i) => i.sections.forEach((s) => {
+        const t = EXTRA.guide[i.id] && EXTRA.guide[i.id][s.id];
+        if (t) s.content = t;
+      })));
+
+      /* تکمیل موارد خالی (افزوده‌شده توسط دستیار، خارج از فایل Storyline) */
+      const TAG = '⚠ افزوده‌شده: در فایل اصلی نبود؛ با مرجع دارویی تأیید شود';
+      const ADD = {
+        augmentin: { m: 'آموکسی‌سیلین (مهار ساخت دیواره‌ی سلولی) + کلاووالانیک‌اسید (مهارکننده‌ی بتالاکتاماز)', c: ['آلرژی/آنافیلاکسی به پنی‌سیلین‌ها', 'سابقه‌ی یرقان کلستاتیک یا اختلال کبدی ناشی از آگمنتین'], s: ['اسهال، تهوع و استفراغ', 'راش', 'کاندیدیازیس', 'افزایش آنزیم‌های کبدی (نادر)'] },
+        cephalexin: { m: 'مهار ساخت دیواره‌ی سلولی (سفالوسپورین نسل ۱)', c: ['آلرژی شدید به سفالوسپورین‌ها', 'احتیاط در سابقه‌ی آنافیلاکسی به پنی‌سیلین'], s: ['تهوع و اسهال', 'راش', 'کولیت سودوممبرانی (نادر)'] },
+        azithromycin: { m: 'اتصال به زیرواحد 50S ریبوزوم و مهار سنتز پروتئین', c: ['آلرژی به ماکرولیدها', 'سابقه‌ی یرقان یا اختلال کبدی با مصرف قبلی'], s: ['تهوع، درد شکم، اسهال', 'افزایش QT (نادر)'] },
+        cefixime: { m: 'مهار ساخت دیواره‌ی سلولی (سفالوسپورین نسل ۳)', c: ['آلرژی به سفالوسپورین‌ها'], s: ['اسهال، درد شکم، تهوع', 'راش'] },
+        cefdinir: { m: 'مهار ساخت دیواره‌ی سلولی (سفالوسپورین نسل ۳)', c: ['آلرژی به سفالوسپورین‌ها'], s: ['اسهال', 'راش', 'مدفوع قرمزرنگ (به‌ویژه همراه آهن)'] },
+        clindamycin: { m: 'اتصال به زیرواحد 50S ریبوزوم و مهار سنتز پروتئین', c: ['آلرژی به لینکوزامیدها', 'سابقه‌ی کولیت'], s: ['اسهال', 'کولیت سودوممبرانی (C. difficile)', 'راش', 'تهوع'] },
+        ceftriaxone: { m: 'مهار ساخت دیواره‌ی سلولی (سفالوسپورین نسل ۳)', c: ['آلرژی به سفالوسپورین‌ها', 'نوزاد با هیپربیلی‌روبینمی', 'تجویز همزمان با کلسیم وریدی در نوزادان'], s: ['درد محل تزریق', 'اسهال', 'راش', 'رسوب/سودولیتیازیس صفراوی'] },
+        metronidazole: { m: 'آسیب به DNA میکروب‌های بی‌هوازی و تک‌یاخته‌ها', c: ['آلرژی به نیتروایمیدازول‌ها'], s: ['تهوع', 'طعم فلزی دهان', 'ادرار تیره', 'نوروپاتی با مصرف طولانی'] },
+        'tmp-smx': { m: 'مهار متوالی ساخت فولات باکتریایی', c: ['آلرژی به سولفونامیدها', 'شیرخوار زیر ۲ ماه', 'کمبود G6PD', 'اختلال شدید کلیوی یا کبدی'], s: ['راش (از جمله استیونس-جانسون)', 'تهوع', 'هیپرکالمی', 'سرکوب مغز استخوان'] },
+        ciprofloxacin: { m: 'مهار DNA gyrase و توپوایزومراز IV', c: ['آلرژی به فلوروکینولون‌ها', 'سابقه‌ی تاندونیت با کینولون'], s: ['درد مفاصل و تاندون', 'تهوع', 'سردرد و سرگیجه', 'حساسیت به نور', 'افزایش QT'] },
+        gentamicin: { m: 'اتصال به زیرواحد 30S ریبوزوم و مهار سنتز پروتئین (باکتری‌کش)', c: ['آلرژی به آمینوگلیکوزیدها', 'احتیاط شدید در نارسایی کلیوی یا کم‌شنوایی'], s: ['نفروتوکسیسیته', 'اتوتوکسیسیته (کم‌شنوایی، اختلال تعادل)', 'نیاز به پایش کراتینین و سطح دارو'] },
+      };
+      DRUGS_DATA.forEach((d) => {
+        const a = ADD[d.id];
+        if (!a || !d.details) return;
+        if (d.details.mechanism === NOT_IN_ORIGINAL) d.details.mechanism = a.m + ' (' + TAG + ')';
+        if (d.details.contraindications === NOT_IN_ORIGINAL) d.details.contraindications = a.c.concat([TAG]);
+        if (d.details.sideEffects === NOT_IN_ORIGINAL) d.details.sideEffects = a.s.concat([TAG]);
+        if (d.details.refDose) d.details.refDose = d.details.refDose.filter((x) => !x.includes('درج نشده'));
+      });
+      CLINICAL_GUIDELINES.forEach((c) => c.items.forEach((i) => {
+        i.sections = i.sections.filter((s) => !(i.id === 'pediatric-uti' && s.id === 'clinical-notes'));
+      }));
+
       /* =========================================================
          ۴. وضعیت برنامه (State)
          ========================================================= */
@@ -516,7 +685,7 @@ useTabs: true,
          ========================================================= */
       function normalizeTextDigits(raw) {
         if (raw === null || raw === undefined) return '';
-const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
         const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
         let str = String(raw).trim();
         for (let i = 0; i < 10; i++) {
@@ -549,7 +718,7 @@ const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
           info: 'bg-slate-800 text-white',
         };
         const toast = document.createElement('div');
-        toast.className = pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold fade-in ${styles[type] || styles.info};
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold fade-in ${styles[type] || styles.info}`;
         toast.textContent = message;
         container.appendChild(toast);
         setTimeout(() => {
@@ -608,7 +777,7 @@ const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
         let logStatus = 'درخواست ثبت ورود ارسال شد (در حالت no-cors امکان تأیید پاسخ سرور وجود ندارد).';
         try {
           const formData = new FormData();
-formData.append(GOOGLE_FORM_NAME_ENTRY, userName);
+          formData.append(GOOGLE_FORM_NAME_ENTRY, userName);
           await fetch(GOOGLE_FORM_URL, {
             method: 'POST',
             mode: 'no-cors',
@@ -646,7 +815,7 @@ formData.append(GOOGLE_FORM_NAME_ENTRY, userName);
         state.history = [];
         navigate('dashboard', {}, false);
         if (isFreshLogin) {
-          showToast(خوش آمدید، ${state.doctorName} — درخواست ثبت ورود ارسال شد, 'success');
+          showToast(`خوش آمدید، ${state.doctorName} — درخواست ثبت ورود ارسال شد`, 'success');
         }
       }
 
@@ -711,7 +880,7 @@ formData.append(GOOGLE_FORM_NAME_ENTRY, userName);
           state.currentView;
 
         document.querySelectorAll('.nav-item').forEach((el) => {
-const active = el.getAttribute('data-nav') === baseNav;
+          const active = el.getAttribute('data-nav') === baseNav;
           el.className = active
             ? 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-[#0f766e] text-white shadow-sm transition'
             : 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
@@ -792,7 +961,7 @@ const active = el.getAttribute('data-nav') === baseNav;
               </label>
               <div class="flex gap-2">
                 <input
-id="global-search-input"
+                  id="global-search-input"
                   type="text"
                   value="${state.globalSearchQuery}"
                   placeholder="مثلاً: Amoxicillin، Croup، UTI، Impetigo..."
@@ -814,7 +983,7 @@ id="global-search-input"
               </button>
 
               <button data-goto="drugs" class="text-right group bg-white hover:border-[#0284c7] border border-slate-200/80 rounded-3xl p-5 shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 rounded-2xl bg-sky-50 text-2xl flex items-center justify-center mb-3 group-hover:scale-105 transition">:pill:</div>
+                <div class="w-12 h-12 rounded-2xl bg-sky-50 text-2xl flex items-center justify-center mb-3 group-hover:scale-105 transition">💊</div>
                 <h3 class="font-extrabold text-slate-900 text-base">راهنمای دارویی</h3>
                 <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">مشخصات، اندیکاسیون‌ها، نکات بالینی و دوز ۱۲ آنتی‌بیوتیک</p>
               </button>
@@ -826,7 +995,7 @@ id="global-search-input"
               </button>
 
               <button data-goto="bmi-calc" class="text-right group bg-white hover:border-emerald-500 border border-slate-200/80 rounded-3xl p-5 shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center mb-3 group-hover:scale-105 transition">:straight_ruler:</div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center mb-3 group-hover:scale-105 transition">📏</div>
                 <h3 class="font-extrabold text-slate-900 text-base">محاسبه‌گر BMI کودکان</h3>
                 <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">محاسبه دقیق BMI همراه با یادآوری تفسیر بر اساس صدک‌های WHO/CDC</p>
               </button>
@@ -849,13 +1018,14 @@ id="global-search-input"
             resultsEl.innerHTML = '';
             return;
           }
-const hits = [];
+
+          const hits = [];
           DRUGS_DATA.forEach((drug) => {
             if (drug.name.toLowerCase().includes(q) || drug.faName.toLowerCase().includes(q)) {
               hits.push({
                 badge: 'دارو',
-                title: ${drug.name} (${drug.faName}),
-                sub: ${drug.dosePerKg} mg/kg/day — سقف: ${drug.maxDose} mg/day,
+                title: `${drug.name} (${drug.faName})`,
+                sub: `${drug.dosePerKg} mg/kg/day — سقف: ${drug.maxDose} mg/day`,
                 action: () => navigate('drug-detail', { drugId: drug.id }),
               });
             }
@@ -879,16 +1049,16 @@ const hits = [];
           });
 
           if (hits.length === 0) {
-            resultsEl.innerHTML = <div class="text-xs text-slate-500 py-2">موردی برای «${rawVal}» یافت نشد.</div>;
+            resultsEl.innerHTML = `<div class="text-xs text-slate-500 py-2">موردی برای «${rawVal}» یافت نشد.</div>`;
             return;
           }
 
-          resultsEl.innerHTML = 
+          resultsEl.innerHTML = `
             <div class="divide-y divide-slate-100 border border-slate-200/70 rounded-2xl overflow-hidden bg-slate-50/60">
               ${hits
                 .slice(0, 8)
                 .map(
-                  (h, idx) => 
+                  (h, idx) => `
                 <button data-hit="${idx}" class="w-full text-right px-4 py-3 hover:bg-teal-50/80 transition flex items-center justify-between gap-3">
                   <div>
                     <div class="text-sm font-bold text-slate-900">${h.title}</div>
@@ -896,11 +1066,11 @@ const hits = [];
                   </div>
                   <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[#0f766e] shrink-0">${h.badge}</span>
                 </button>
-              
+              `
                 )
                 .join('')}
             </div>
-          ;
+          `;
 
           resultsEl.querySelectorAll('[data-hit]').forEach((btn) => {
             btn.addEventListener('click', () => hits[Number(btn.getAttribute('data-hit'))].action());
@@ -918,11 +1088,11 @@ const hits = [];
 
       /* ---------- راهنمای بالینی ---------- */
       function renderGuidelinesList(container) {
-        container.innerHTML = 
+        container.innerHTML = `
           <div class="space-y-5 fade-in">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${CLINICAL_GUIDELINES.map(
-                (cat) => 
+                (cat) => `
                 <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm flex flex-col">
                   <div class="flex items-center gap-3 mb-4">
                     <div class="w-11 h-11 rounded-2xl bg-slate-100 text-xl flex items-center justify-center shrink-0">${cat.icon}</div>
@@ -939,20 +1109,20 @@ const hits = [];
                         data-cat="${cat.id}"
                         data-item="${item.id}"
                         class="open-guideline w-full text-right px-4 py-3 rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-100 hover:border-teal-200 text-sm font-semibold text-slate-700 hover:text-[#0f766e] transition flex items-center justify-between gap-2"
->
+                      >
                         <span>${item.title}</span>
                         <span class="text-xs font-bold text-[#0f766e] shrink-0">مشاهده ←</span>
                       </button>
-                    
+                    `
                       )
                       .join('')}
                   </div>
                 </div>
-              
+              `
               ).join('')}
             </div>
           </div>
-        ;
+        `;
 
         container.querySelectorAll('.open-guideline').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -979,11 +1149,11 @@ const hits = [];
 
         function paintDetail() {
           const bodyHtml = item.useTabs
-            ? 
+            ? `
               <div class="flex flex-wrap gap-2 mt-5 border-b border-slate-200 pb-3">
                 ${item.sections
                   .map(
-                    (sec) => 
+                    (sec) => `
                   <button
                     data-tab-id="${sec.id}"
                     class="guideline-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
@@ -994,36 +1164,36 @@ const hits = [];
                   >
                     ${sec.heading}
                   </button>
-                
+                `
                   )
                   .join('')}
               </div>
               <div class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 fade-in">
                 ${(() => {
                   const cur = item.sections.find((s) => s.id === activeTabId) || item.sections[0];
-                  return 
+                  return `
                     <h3 class="font-extrabold text-slate-900 text-base mb-2">${cur.heading}</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">${cur.content}</p>
-                  ;
+                  `;
                 })()}
               </div>
-            
-            : 
+            `
+            : `
               <div class="mt-5 space-y-4">
                 ${item.sections
                   .map(
-                    (sec) => 
+                    (sec) => `
                   <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
                     <h3 class="font-extrabold text-slate-900 text-sm mb-2">${sec.heading}</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">${sec.content}</p>
                   </div>
-                
+                `
                   )
                   .join('')}
               </div>
-            ;
+            `;
 
-          container.innerHTML = 
+          container.innerHTML = `
             <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm fade-in">
               <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                 <div>
@@ -1037,7 +1207,8 @@ const hits = [];
               ${bodyHtml}
             </div>
           `;
-document.getElementById('guideline-back-btn').addEventListener('click', goBack);
+
+          document.getElementById('guideline-back-btn').addEventListener('click', goBack);
           container.querySelectorAll('.guideline-tab').forEach((tabBtn) => {
             tabBtn.addEventListener('click', () => {
               activeTabId = tabBtn.getAttribute('data-tab-id');
@@ -1052,7 +1223,7 @@ document.getElementById('guideline-back-btn').addEventListener('click', goBack);
 
       /* ---------- فهرست راهنمای ۱۲ دارو ---------- */
       function renderDrugsList(container) {
-        container.innerHTML = 
+        container.innerHTML = `
           <div class="space-y-5 fade-in">
             <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row gap-3">
               <input
@@ -1068,7 +1239,7 @@ document.getElementById('guideline-back-btn').addEventListener('click', goBack);
 
             <div id="drugs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
-        ;
+        `;
 
         const input = document.getElementById('drug-search-input');
         const grid = document.getElementById('drugs-grid');
@@ -1076,17 +1247,17 @@ document.getElementById('guideline-back-btn').addEventListener('click', goBack);
         function drawGrid() {
           const q = input.value.trim().toLowerCase();
           const list = DRUGS_DATA.filter(
-            (d) => !q  d.name.toLowerCase().includes(q)  d.faName.toLowerCase().includes(q)
+            (d) => !q || d.name.toLowerCase().includes(q) || d.faName.toLowerCase().includes(q)
           );
 
           if (list.length === 0) {
-            grid.innerHTML = <div class="col-span-full text-center py-8 text-sm text-slate-500">دارویی با این عبارت یافت نشد.</div>;
+            grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">دارویی با این عبارت یافت نشد.</div>`;
             return;
           }
 
           grid.innerHTML = list
             .map(
-              (d) => 
+              (d) => `
             <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md hover:border-[#0f766e] transition flex flex-col justify-between gap-4">
               <div>
                 <div class="flex items-center justify-between gap-2">
@@ -1110,12 +1281,12 @@ document.getElementById('guideline-back-btn').addEventListener('click', goBack);
                 </button>
               </div>
             </div>
-          
+          `
             )
             .join('');
 
           grid.querySelectorAll('[data-drug-detail]').forEach((btn) => {
-btn.addEventListener('click', () =>
+            btn.addEventListener('click', () =>
               navigate('drug-detail', { drugId: btn.getAttribute('data-drug-detail') })
             );
           });
@@ -1138,12 +1309,12 @@ btn.addEventListener('click', () =>
       /* ---------- جزئیات کامل یک دارو ---------- */
       function renderFieldValue(val) {
         if (Array.isArray(val)) {
-          return <ul class="list-disc mr-5 space-y-1 text-sm text-slate-800 font-medium">${val
-            .map((item) => <li>${item}</li>)
-            .join('')}</ul>;
+          return `<ul class="list-disc mr-5 space-y-1 text-sm text-slate-800 font-medium">${val
+            .map((item) => `<li>${item}</li>`)
+            .join('')}</ul>`;
         }
         const isMuted = val === NOT_IN_ORIGINAL || val === PENDING_EXTRACTION;
-        return <div class="text-sm ${isMuted ? 'text-slate-500 italic' : 'text-slate-900 font-semibold'} leading-relaxed">${val}</div>;
+        return `<div class="text-sm ${isMuted ? 'text-slate-500 italic' : 'text-slate-900 font-semibold'} leading-relaxed">${val}</div>`;
       }
 
       function renderDrugDetail(container, titleEl) {
@@ -1169,13 +1340,18 @@ btn.addEventListener('click', () =>
           },
           {
             label: 'دوز کودکان (Pediatric Dose)',
-            val: ${drug.dosePerKg} mg/kg/day — ${drug.freqLabel},
+            val: `${drug.dosePerKg} mg/kg/day — ${drug.freqLabel}`,
             highlight: true,
           },
           {
             label: 'حداکثر دوز مجاز (Max Dose)',
-            val: ${drug.maxDose.toLocaleString('en-US')} mg/day,
+            val: `${drug.maxDose.toLocaleString('en-US')} mg/day`,
             highlight: true,
+          },
+          {
+            label: 'دوز و سقف طبق اسلاید مرجع',
+            val: d && d.refDose ? d.refDose : PENDING_EXTRACTION,
+            highlight: Boolean(d && d.refDose),
           },
           {
             label: 'اندیکاسیون‌ها (Indications)',
@@ -1210,7 +1386,7 @@ btn.addEventListener('click', () =>
               <div>
                 <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900" dir="ltr">${drug.name}</h1>
                 <p class="text-sm text-[#0f766e] font-semibold mt-0.5">${drug.faName}</p>
-</div>
+              </div>
               <div class="flex items-center gap-2">
                 <button id="drug-to-calc-btn" class="px-4 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-sm font-bold transition">
                   محاسبه دوز این دارو
@@ -1224,19 +1400,19 @@ btn.addEventListener('click', () =>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
               ${fields
                 .map(
-                  (f) => 
+                  (f) => `
                 <div class="p-4 rounded-2xl border ${
                   f.highlight ? 'bg-teal-50/60 border-teal-200/80' : 'bg-slate-50 border-slate-200/70'
                 }">
                   <div class="text-xs font-bold ${f.highlight ? 'text-[#0f766e]' : 'text-slate-500'} mb-2">${f.label}</div>
                   ${renderFieldValue(f.val)}
                 </div>
-              
+              `
                 )
                 .join('')}
             </div>
           </div>
-        ;
+        `;
 
         document.getElementById('drug-to-calc-btn').addEventListener('click', () => {
           state.selectedDrugCalcId = drug.id;
@@ -1254,14 +1430,14 @@ btn.addEventListener('click', () =>
         function drawCalculator() {
           const drug = DRUGS_DATA.find((d) => d.id === state.selectedDrugCalcId) || DRUGS_DATA[0];
 
-          container.innerHTML = 
+          container.innerHTML = `
             <div class="space-y-5 fade-in">
               <!-- انتخاب دارو -->
               <div class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
                 <div class="text-sm font-extrabold text-slate-800 mb-3">انتخاب دارو (۱۲ محاسبه‌گر اختصاصی):</div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                   ${DRUGS_DATA.map(
-                    (d) => 
+                    (d) => `
                     <button
                       type="button"
                       data-select-drug="${d.id}"
@@ -1274,7 +1450,7 @@ btn.addEventListener('click', () =>
                       <div class="truncate" dir="ltr">${d.name}</div>
                       <div class="text-[11px] font-normal mt-0.5 truncate ${d.id === drug.id ? 'text-teal-100' : 'text-slate-500'}">${d.faName}</div>
                     </button>
-                  
+                  `
                   ).join('')}
                 </div>
               </div>
@@ -1287,7 +1463,7 @@ btn.addEventListener('click', () =>
                     <div class="flex flex-wrap gap-2 mt-2 text-xs font-bold">
                       <span class="px-3 py-1 rounded-full bg-teal-50 text-[#0f766e]">${drug.dosePerKg} mg/kg/day</span>
                       <span class="px-3 py-1 rounded-full bg-sky-50 text-[#0284c7]">${drug.freqLabel}</span>
-<span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800">حداکثر: ${drug.maxDose.toLocaleString('en-US')} mg/day</span>
+                      <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800">حداکثر: ${drug.maxDose.toLocaleString('en-US')} mg/day</span>
                     </div>
                   </div>
                   <button id="calc-view-drug-info" type="button" class="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284c7] text-xs sm:text-sm font-bold transition">
@@ -1326,7 +1502,7 @@ btn.addEventListener('click', () =>
                 <div id="dose-result-box" class="hidden mt-6 pt-5 border-t border-slate-100 space-y-4 fade-in"></div>
               </div>
             </div>
-          ;
+          `;
 
           container.querySelectorAll('.calc-drug-tab').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -1364,10 +1540,10 @@ btn.addEventListener('click', () =>
             const singleDose = finalDailyDose / drug.frequency;
 
             const statusBadge = capApplied
-              ? <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-xs sm:text-sm font-extrabold">:warning: حداکثر دوز اعمال شد</span>`
-: <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs sm:text-sm font-extrabold">✓ محاسبه شد</span>;
+              ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-xs sm:text-sm font-extrabold">⚠️ حداکثر دوز اعمال شد</span>`
+              : `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs sm:text-sm font-extrabold">✓ محاسبه شد</span>`;
 
-            resBox.innerHTML = 
+            resBox.innerHTML = `
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-sm font-bold text-slate-700">نتیجه محاسبه برای وزن <span class="text-slate-900">${weight} کیلوگرم</span>:</div>
                 ${statusBadge}
@@ -1389,7 +1565,7 @@ btn.addEventListener('click', () =>
                   <div class="text-lg font-extrabold text-slate-900 mt-1.5">${drug.frequency} بار در روز</div>
                 </div>
               </div>
-            ;
+            `;
             resBox.classList.remove('hidden');
           });
 
@@ -1438,7 +1614,8 @@ btn.addEventListener('click', () =>
               </div>
 
               <div id="bmi-error" class="hidden rounded-2xl p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold" role="alert"></div>
-<div class="flex flex-wrap gap-3">
+
+              <div class="flex flex-wrap gap-3">
                 <button type="submit" class="px-6 py-3 rounded-2xl bg-[#0f766e] hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
                   محاسبه
                 </button>
@@ -1450,7 +1627,7 @@ btn.addEventListener('click', () =>
 
             <div id="bmi-result" class="hidden mt-6 pt-5 border-t border-slate-100 space-y-4 fade-in"></div>
           </div>
-        ;
+        `;
 
         const form = document.getElementById('bmi-form');
         const weightEl = document.getElementById('bmi-weight');
@@ -1482,7 +1659,7 @@ btn.addEventListener('click', () =>
           const heightM = heightCm / 100;
           const bmi = weight / (heightM * heightM);
 
-          resBox.innerHTML = 
+          resBox.innerHTML = `
             <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <div class="text-xs font-bold text-[#0f766e]">شاخص توده بدنی (BMI)</div>
