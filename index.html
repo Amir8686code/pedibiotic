@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PediBiotic | وب‌اپلیکیشن راهنمای بالینی و دارویی کودکان</title>
+  <meta name="claude:search" content="Persian right-to-left web app called PediBiotic: a clinical and drug guide for pediatric antibiotics. Doctors sign in with a code, then browse drugs and clinical guidelines. Translucent liquid-glass look over soft teal and blue gradients, built with Tailwind. Also known as a pediatric antibiotic reference app." />
 
   <!-- فونت فارسی Vazirmatn از Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,6 +56,139 @@
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
+    }
+
+    /* ===== Liquid Glass ===== */
+    html { background: #e6f2f5 !important; }
+    body { background: transparent !important; }
+    body::before {
+      content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(38% 34% at 18% 20%, rgba(20,184,166,.55), transparent 70%),
+        radial-gradient(34% 32% at 82% 16%, rgba(56,189,248,.50), transparent 70%),
+        radial-gradient(40% 36% at 70% 84%, rgba(129,140,248,.42), transparent 70%),
+        radial-gradient(34% 30% at 14% 82%, rgba(52,211,153,.40), transparent 70%);
+      animation: glassDrift 22s ease-in-out infinite alternate;
+    }
+    @keyframes glassDrift {
+      from { transform: translate3d(0,0,0) scale(1); }
+      to   { transform: translate3d(-3%,2%,0) scale(1.08); }
+    }
+    #login-view { background: transparent !important; }
+
+    body .bg-white, body .bg-white\/95, body .bg-white\/90, body .bg-white\/80 {
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.30)) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(180%);
+      border-color: rgba(255,255,255,.65) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25), 0 10px 32px rgba(15,60,80,.10) !important;
+    }
+    body .bg-slate-50, body .bg-slate-100 {
+      background: rgba(255,255,255,.30) !important;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    body input, body textarea, body select {
+      background: rgba(255,255,255,.40) !important;
+      border-color: rgba(255,255,255,.75) !important;
+      box-shadow: inset 0 2px 6px rgba(15,60,80,.06);
+    }
+    body input:focus, body textarea:focus, body select:focus {
+      background: rgba(255,255,255,.65) !important;
+      border-color: #14b8a6 !important;
+    }
+    body button.group, body .rounded-3xl { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+    body button.group:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 40px rgba(15,118,110,.18) !important; }
+    body [class*="from-[#0f766e]"] { position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 12px 32px rgba(15,118,110,.30); }
+    body [class*="from-[#0f766e]"]::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%);
+    }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      body .bg-white, body .bg-white\/95 { background: rgba(255,255,255,.88) !important; }
+    }
+
+    /* ===== Layout safety: nothing escapes its container ===== */
+    html, body { max-width: 100%; overflow-x: clip; }
+    #app-shell, #main-content, #login-view { max-width: 100%; overflow-x: clip; }
+    .flex > *, .grid > * { min-width: 0; }
+    body button { max-width: 100%; overflow-wrap: anywhere; box-sizing: border-box; }
+    body img, body svg, body table { max-width: 100%; }
+    nav.fixed { padding-bottom: max(.375rem, env(safe-area-inset-bottom, 0px)); }
+    nav.fixed button { min-width: 0; overflow: hidden; }
+    nav.fixed button span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #toast-container { max-width: calc(100vw - 2rem); }
+
+    /* ===== Motion: soft, springy, settles in ===== */
+    :root { --ease: cubic-bezier(.22, 1, .36, 1); }
+    body::after {
+      content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(28% 26% at 60% 40%, rgba(255,255,255,.55), transparent 70%),
+        radial-gradient(30% 28% at 30% 65%, rgba(14,165,233,.28), transparent 70%);
+      animation: glassDrift2 28s ease-in-out infinite alternate;
+    }
+    @keyframes glassDrift2 {
+      from { transform: translate3d(2%,-2%,0) scale(1.05); }
+      to   { transform: translate3d(-4%,3%,0) scale(.96); }
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(8px); }
+      to   { opacity: 1; transform: none; filter: blur(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(20,184,166,.45); }
+      100% { box-shadow: 0 0 0 22px rgba(20,184,166,0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-14px) scale(.96); }
+      to { opacity: 1; transform: none; }
+    }
+    #login-view > div { animation: riseIn .8s var(--ease) both; }
+    #login-view > div > div:first-child > div:first-child { animation: float 4.5s ease-in-out infinite, ringPulse 2.6s ease-out infinite; }
+    #login-view form, #login-view > div > div:last-child { animation: riseIn .8s var(--ease) .15s both; }
+    #main-content > * { animation: riseIn .6s var(--ease) both; }
+    #main-content > *:nth-child(2) { animation-delay: .07s; }
+    #main-content > *:nth-child(3) { animation-delay: .14s; }
+    #main-content > *:nth-child(4) { animation-delay: .21s; }
+    #main-content > *:nth-child(n+5) { animation-delay: .28s; }
+    #toast-container > * { animation: toastIn .45s var(--ease) both; }
+    body button, body .nav-item, body .mobile-nav-item { transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .25s ease, color .25s ease; }
+    body button:active { transform: scale(.96); }
+    body button[class*="bg-[#0f766e]"] { position: relative; overflow: hidden; }
+    body button[class*="bg-[#0f766e]"]::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+      transform: skewX(-20deg);
+    }
+    body button[class*="bg-[#0f766e]"]:hover::after { left: 130%; transition: left .8s var(--ease); }
+    body .nav-item:hover, body .mobile-nav-item:hover { transform: translateX(-3px); }
+    body .mobile-nav-item:hover { transform: translateY(-2px); }
+
+    /* ===== Phone performance mode ===== */
+    body::before, body::after { will-change: transform; transform: translateZ(0); }
+    @media (max-width: 1023px), (pointer: coarse) {
+      body::after { display: none; }
+      body::before { animation-duration: 40s; }
+      body .bg-white, body .bg-white\/95, body .bg-white\/90, body .bg-white\/80 {
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 4px 14px rgba(15,60,80,.08) !important;
+      }
+      body .bg-slate-50, body .bg-slate-100 { -webkit-backdrop-filter: none; backdrop-filter: none; }
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: none; }
+      }
+      #login-view > div > div:first-child > div:first-child { animation: float 4.5s ease-in-out infinite; }
+      body button[class*="bg-[#0f766e]"]::after { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
